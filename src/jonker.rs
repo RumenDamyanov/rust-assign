@@ -284,3 +284,13 @@ fn sub(left: i128, right: i128) -> Result<i128, Error> {
 fn add(left: i128, right: i128) -> Result<i128, Error> {
     left.checked_add(right).ok_or(Error::CostOutOfRange)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::jonker_volgenant;
+
+    #[test]
+    fn an_empty_square_assigns_nothing() {
+        assert!(jonker_volgenant(&[], 0).unwrap().is_empty());
+    }
+}

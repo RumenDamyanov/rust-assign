@@ -180,3 +180,36 @@ fn is_permutation(assign: &[usize]) -> bool {
     }
     true
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Raw, finish, is_permutation};
+    use crate::error::Error;
+    use crate::types::Solver;
+
+    #[test]
+    fn a_repeated_column_is_not_a_permutation() {
+        assert!(is_permutation(&[1, 0]));
+        assert!(!is_permutation(&[0, 0]));
+        assert!(!is_permutation(&[2]));
+    }
+
+    #[test]
+    fn a_duplicate_pair_is_rejected() {
+        let error = finish::<i32>(
+            &[1, 2, 3, 4],
+            &[true; 4],
+            2,
+            2,
+            Raw::Square(vec![0, 0]),
+            Solver::Hungarian,
+        )
+        .unwrap_err();
+        assert_eq!(
+            error,
+            Error::SearchLimit {
+                solver: Solver::Hungarian
+            }
+        );
+    }
+}

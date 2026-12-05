@@ -65,3 +65,22 @@ impl Search<'_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::enumerate;
+    use crate::ENUMERATE_LIMIT;
+    use crate::error::Error;
+
+    #[test]
+    fn a_long_side_is_refused_before_any_permutation() {
+        let error = enumerate(&[], ENUMERATE_LIMIT + 1).unwrap_err();
+        assert_eq!(
+            error,
+            Error::EnumerateLimit {
+                size: ENUMERATE_LIMIT + 1,
+                limit: ENUMERATE_LIMIT,
+            }
+        );
+    }
+}

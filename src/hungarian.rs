@@ -88,3 +88,13 @@ pub(crate) fn hungarian(cost: &[i128], n: usize) -> Result<Vec<usize>, Error> {
     }
     Ok(row_to_column)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::hungarian;
+
+    #[test]
+    fn an_empty_square_assigns_nothing() {
+        assert!(hungarian(&[], 0).unwrap().is_empty());
+    }
+}

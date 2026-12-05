@@ -276,6 +276,91 @@ fn reviewer_seniority_uses_row_order() {
 }
 
 #[test]
+fn every_solver_name_is_stable() {
+    let names = [
+        "Hungarian",
+        "Jonker-Volgenant",
+        "auction",
+        "greedy",
+        "greedy by row",
+        "enumerate",
+    ];
+    for (solver, name) in Solver::ALL.into_iter().zip(names) {
+        assert_eq!(solver.name(), name);
+        assert_eq!(solver.to_string(), name);
+    }
+}
+
+#[test]
+fn every_error_explains_itself() {
+    let errors = [
+        Error::Ragged {
+            row: 1,
+            expected: 2,
+            found: 1,
+        },
+        Error::TooLarge {
+            dimension: 9,
+            limit: 8,
+        },
+        Error::EnumerateLimit {
+            size: 11,
+            limit: 10,
+        },
+        Error::CostOutOfRange,
+        Error::TotalOverflow,
+        Error::SearchLimit {
+            solver: Solver::Auction,
+        },
+    ];
+    let reasons = [
+        "ragged",
+        "too_large",
+        "enumerate_limit",
+        "cost_out_of_range",
+        "total_overflow",
+        "search_limit",
+    ];
+    for (error, reason) in errors.iter().zip(reasons) {
+        assert_eq!(error.reason(), reason);
+        assert!(!error.to_string().is_empty());
+    }
+    assert!(errors[0].to_string().contains("row 1"));
+    assert!(errors[5].to_string().contains("auction"));
+}
+
+#[test]
+fn slice_and_reference_tables_solve() {
+    let rows = vec![vec![4, 1], vec![2, 3]];
+    let from_slice = minimize(rows.as_slice(), Solver::Hungarian).unwrap();
+    assert_eq!(from_slice.total(), 3);
+
+    let optional = vec![vec![Some(4), None], vec![Some(8), Some(2)]];
+    let from_optional = minimize(optional.as_slice(), Solver::Greedy).unwrap();
+    assert_eq!(from_optional.pairs(), &[(0, 0), (1, 1)]);
+
+    let square = [[1, 2], [3, 0]];
+    let from_ref = minimize(&&square, Solver::JonkerVolgenant).unwrap();
+    assert_eq!(from_ref.total(), 1);
+}
+
+#[test]
+fn greedy_maximize_breaks_cost_ties_by_index() {
+    let scores = [[5, 5], [1, 9]];
+    let greedy = maximize(&scores, Solver::Greedy).unwrap();
+    assert_eq!(greedy.total(), 14);
+    assert_eq!(greedy.pairs(), &[(0, 0), (1, 1)]);
+}
+
+#[test]
+fn a_cost_near_the_top_of_i128_is_rejected() {
+    let costs = [[i128::MAX / 8]];
+    let error = minimize(&costs, Solver::Hungarian).unwrap_err();
+    assert_eq!(error, Error::CostOutOfRange);
+    assert_eq!(error.reason(), "cost_out_of_range");
+}
+
+#[test]
 fn unsigned_totals_overflow_cleanly() {
     let costs = [[200u8, 200], [200, 200]];
     let error = minimize(&costs, Solver::Hungarian).unwrap_err();

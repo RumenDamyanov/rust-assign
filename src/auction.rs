@@ -101,3 +101,13 @@ pub(crate) fn auction(cost: &[i128], n: usize) -> Result<Vec<usize>, Error> {
 fn sub(left: i128, right: i128) -> Result<i128, Error> {
     left.checked_sub(right).ok_or(Error::CostOutOfRange)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::auction;
+
+    #[test]
+    fn an_empty_square_assigns_nothing() {
+        assert!(auction(&[], 0).unwrap().is_empty());
+    }
+}
