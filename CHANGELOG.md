@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0-beta.1
+## 0.1.0 - 2026-12-06
 
-First beta of `rumenx-assign`.
+First stable release of `rumenx-assign`.
 
 - Solve a rectangular cost table with Hungarian, Jonker–Volgenant, auction, global greedy, greedy-by-row, or full enumeration.
 - Exact solvers share one optimal total. Greedy solvers report `Guarantee::Heuristic`.

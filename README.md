@@ -11,7 +11,7 @@
 
 A row can be a driver and a column a slot. It can also be a courier and an order, a taxi and a request, a worker and a shift, or a machine and a job. The crate does not know those words. One call is one batch. Your code builds the table, reads the pairs, and applies them. The next cycle is another call.
 
-This is a beta. It needs use in real projects before a stable 0.1.0. The crate targets Rust 1.85 and has no dependencies. Longer walkthroughs are on the [Examples](https://github.com/RumenDamyanov/rust-assign/wiki/Examples) wiki page.
+The crate targets Rust 1.85 and has no dependencies. Longer walkthroughs are on the [Examples](https://github.com/RumenDamyanov/rust-assign/wiki/Examples) wiki page.
 
 ## Assign family
 
@@ -66,11 +66,15 @@ Ada takes Center (4s), Bo takes North (5s), Chen takes South (5s). The cheapest-
 
 ## Install
 
-`0.1.0-beta.1` is a prerelease. `cargo add rumenx-assign` will not select it. Pin the beta:
+Rust 1.85 or newer.
+
+```bash
+cargo add rumenx-assign
+```
 
 ```toml
 [dependencies]
-rumenx-assign = "0.1.0-beta.1"
+rumenx-assign = "0.1.0"
 ```
 
 ## A batch
@@ -154,7 +158,7 @@ make wiki
 
 `make quality` checks formatting, runs Clippy with warnings denied, runs the tests, and runs the examples. Coverage uses `cargo-tarpaulin`. `make audit` uses `cargo-audit`. `make wiki` checks the local wiki pages.
 
-Publishing happens from a GitHub Release. The tag is `v0.1.0-beta.1` or `0.1.0-beta.1`, and the version after an optional `v` must match `Cargo.toml`. A bare tag push does not publish the crate. If the release was saved as a pre-release and the workflow did not start, open Actions, choose **Publish to crates.io**, run it from branch `master`, and enter that tag.
+Publishing happens from a GitHub Release. The tag is `v0.1.0` or `0.1.0`, and the version after an optional `v` must match `Cargo.toml`. A bare tag push does not publish the crate. If the release was saved as a pre-release and the workflow did not start, open Actions, choose **Publish to crates.io**, run it from branch `master`, and enter that tag.
 
 ## Guides
 
