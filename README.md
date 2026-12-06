@@ -13,6 +13,14 @@ A row can be a driver and a column a slot. It can also be a courier and an order
 
 This is a beta. It needs use in real projects before a stable 0.1.0. The crate targets Rust 1.85 and has no dependencies. Longer walkthroughs are on the [Examples](https://github.com/RumenDamyanov/rust-assign/wiki/Examples) wiki page.
 
+## Assign family
+
+- [php-assign](https://github.com/RumenDamyanov/php-assign) — PHP 8.3+, package `rumenx/php-assign`
+- [go-assign](https://github.com/RumenDamyanov/go-assign) — Go 1.25+, module `go.rumenx.com/assign`
+- [rust-assign](https://github.com/RumenDamyanov/rust-assign) — this crate, `rumenx-assign`
+
+The three packages use the same solver names and the same totals on the shared examples.
+
 ## Rust crates
 
 - [rust-sitemap](https://github.com/RumenDamyanov/rust-sitemap) — XML, text, HTML, and Google News sitemaps
